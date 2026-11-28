@@ -1,5 +1,29 @@
 # Releases of our image
 
+## 26.11.2-518761c-8c52284 (map: merge dots that share coordinates)
+
+| | |
+|---|---|
+| Tag | `grampsweb-collins:26.11.2-518761c-8c52284` |
+| Image ID (config digest, what `switch-image.sh use` needs) | `sha256:acba72a35d7bb0f2692a458f7661bfb72a7f51029716c19ede441870071b5fb1` |
+| Size | 1,304,519,041 bytes unpacked |
+| Tarball | `grampsweb-collins-26.11.2-518761c-8c52284.tgz`, 527,498,301 bytes (`docker save \| gzip -1`) |
+| Tarball sha256 | `8a647559ccaae240dbdd5721724397c3dd15acf69fe568028cc07f026473919f` |
+| API fork commit | `518761ca1e4696bad62831558c22b90e46cb5973` (image backend unchanged) |
+| Frontend commit | `8c522843cb1844dbaf5da529e61243d58314d484` (TrevorC85/gramps-web, branch collins-family) |
+| Gramps addons | `5c0f1a7b4bf9aa91d71cd19be21e07496924822c` |
+| Config | unchanged (`GRAMPSWEB_GUEST_HOME_PERSON: "I0016"`, `GRAMPSWEB_LIVING_FIRST_NAME_ONLY: "True"`) |
+| Deployed | 2026-11-28 09:30 CST to collinsfamilytree.net, server scripts left at API fork commit `c38c799b837e6deb9289af0dc65bddfe6043790e` (Caddy access log) |
+| Bucket object | `s3://<BackupBucketName>/images/grampsweb-collins-26.11.2-518761c-8c52284.tgz` |
+| Rollback image | `grampsweb-collins:26.11.2-518761c-0698365` |
+
+What it does (frontend only): places that share the same coordinates, or are within 20 metres,
+are drawn as one map dot. The combined event count sizes the dot and is shown in the popup;
+events stay grouped by generation, with each event under its own place-name subheading so the
+original names are not lost. The regular map gets a combined title (up to three names) and a
+"Show place" button for each merged place. No site data is changed (places and coordinates are
+not edited).
+
 ## Config-only change 2026-11-21: Caddy access log (no image change)
 
 The image stays `grampsweb-collins:26.11.2-518761c-0698365`; only `collins-family/aws/Caddyfile`

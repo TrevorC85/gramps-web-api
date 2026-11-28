@@ -254,3 +254,42 @@ scripts; keep `GrampsWebImage` empty there (see README, "Rebuilt server").
   22 `lightsail-connect` only), checked with `GetInstancePortStates`; port 22 unreachable from
   the box; temporary key, certificate and host-key files deleted on the box. No bucket key, no
   extra backup (the nightly backup ran 03:44).
+
+## Log of the release on 2026-11-28, 26.11.2-518761c-8c52284 (merged map dots; times CST)
+
+- 09:13 state check: site 200, API 401, live image 26.11.2-518761c-0698365, 0 bucket keys,
+  port 22 `lightsail-connect` only. Nightly backup `backups/latest.tgz` from 03:40 CST
+  (239,861,082 bytes). Image already built on the box; tarball
+  `grampsweb-collins-26.11.2-518761c-8c52284.tgz` 527,498,301 bytes, sha256 8a647559ccaa….
+  Frontend commits 609c22f3 and merge 8c522843 were on the local `collins-family` branch.
+  `git push` to TrevorC85/gramps-web failed: Cursor GitHub is connected for API tools, but
+  the box `git`/`gh` has no credentials. The commits remain local (see issues).
+- 09:18 temporary Lightsail bucket key created. Bucket was 2,750,759,514 bytes (2.562 GiB).
+  Deleted only the oldest image tarball, `images/grampsweb-collins-26.11.2-3103b90-d7bb47e.tgz`
+  (485,268,328 bytes). Kept live 0698365 and rollback 6ae7bc0. Uploaded the new tarball
+  (ContentLength 527,498,301, match). Bucket after upload: 2,792,989,487 bytes (2.601 GiB).
+- 09:25 port 22 opened to the box sticky egress-proxy address 158.41.155.26/32 plus
+  `lightsail-connect` (direct box egress rotates per connection; SSH used HTTP CONNECT via
+  127.0.0.1:8791 and one ControlMaster). Temporary certificate from `GetInstanceAccessDetails`.
+- 09:26-09:27 fresh backup (app stopped briefly): `backups/latest.tgz` 241,541,065 bytes,
+  sha256 5275262a484bc0a785f00612e884bd890e23b7a6a4d648ea030022b49132544d, copied to the box
+  as `pre-release-latest-2026-11-28-dotmerge.tgz` (sha OK). Server scripts left at `c38c799`
+  (Caddy access log); not checked out to 518761c.
+- 09:27-09:30 `update.sh image use`: backup (same sha256), restart, health OK. Containers
+  started 09:29:47 CST; gunicorn listening 09:30:08 CST. Both grampsweb and celery on
+  `26.11.2-518761c-8c52284` (config digest sha256:acba72a3…, labels backend 518761ca, frontend
+  8c522843). `PREV_GRAMPSWEB_IMAGE=26.11.2-518761c-0698365`. Guest settings unchanged
+  (`GRAMPSWEB_GUEST_HOME_PERSON=I0016`, `GRAMPSWEB_LIVING_FIRST_NAME_ONLY=True`). No celery
+  errors. Site 200, API 401.
+- 09:30–09:32 ports put back exactly (`PutInstancePublicPorts`: 80/tcp, 443/tcp, 443/udp open
+  to all; 22 `lightsail-connect` only), checked with `GetInstancePortStates`. Bucket key
+  deleted (0 remaining). SSH ControlMaster closed; temporary key, certificate, known_hosts,
+  and the connector result files shredded on the box.
+- 09:32-09:41 live checks, Playwright as guest and trevor on desktop (1400×900) and phone
+  (412×915): Trevor ancestor view at 44.7425, -65.5186 is one 102-event dot with place
+  subheadings (Acadie, Canada; Port-Royal, Acadie, Nova Scotia, Canada; Acadie, Nova Scotia,
+  Canada). Owner regular map is one 105-event "Port-Royal · Acadie" dot with place
+  subheadings and Show-place buttons. Guest ancestor view matches the 102-event merged
+  popup. Site 200. Tree (guest, James I0016) and people/events lists work; owner person
+  page for I0001 is fine. Screenshots under
+  `/workspace/release-xfer/dotmerge/live-verify/`.
