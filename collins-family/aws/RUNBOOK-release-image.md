@@ -293,3 +293,56 @@ scripts; keep `GrampsWebImage` empty there (see README, "Rebuilt server").
   popup. Site 200. Tree (guest, James I0016) and people/events lists work; owner person
   page for I0001 is fine. Screenshots under
   `/workspace/release-xfer/dotmerge/live-verify/`.
+
+## Log of the release on 2026-11-28, 26.11.2-518761c-a6c5a75 (full place names; times CST)
+
+- 09:45-09:46 image built on the box as `grampsweb-collins:26.11.2-518761c-a6c5a75`
+  (config digest sha256:e2adf4bc69af71ffbb99b316e84f76d591b95e6138c30b2ceedf6aaf4203f5cc,
+  1,304,518,907 bytes unpacked). Tarball
+  `grampsweb-collins-26.11.2-518761c-a6c5a75.tgz` 527,481,384 bytes, sha256 429ae5baf1a5….
+  Frontend commit `a6c5a751` (parent `8c522843`) was fast-forwarded onto the local
+  `collins-family` branch in `/workspace/release-fe`. `git push` to TrevorC85/gramps-web
+  and TrevorC85/gramps-web-api still cannot upload new objects: Cursor GitHub is connected
+  as @TrevorC85 for API tools, but there is no blob/tree/commit/push tool, and
+  `create_branch` needs a SHA already on GitHub. Recreating commits would change SHAs
+  (forbidden). `8c522843`, `a6c5a751`, and API docs `f0f7052` remain local (see issues).
+- After the tarball: temporary Lightsail bucket key created. Deleted only the oldest image
+  tarball, `images/grampsweb-collins-26.11.2-5c640ab-0066f1c.tgz` (471,702,615 bytes).
+  Kept live `8c52284` and rollback `0698365`; `6ae7bc0` and `ad586bb` also kept. Uploaded
+  the new tarball (ContentLength 527,481,384, match). Bucket after the image upload:
+  2,850,448,239 bytes (2.655 GiB).
+- Port 22 opened to the box sticky egress-proxy address 158.41.155.26/32 plus
+  `lightsail-connect` (direct box egress rotates per connection; SSH used HTTP CONNECT via
+  127.0.0.1:8791 and one ControlMaster). Temporary certificate from `GetInstanceAccessDetails`.
+- 09:48 fresh backup (app stopped briefly): `backups/latest.tgz` 241,640,438 bytes,
+  sha256 5ec797661d94e0a99e4c2c4bd86f75ca20a9dccd2f9c1c58efc4f9ee194577b5, copied to the box
+  as `pre-release-latest-2026-11-28-placedisplay.tgz` (sha OK). This digest differs from the
+  09:27 8c52284 backup (241,541,065 bytes, sha256 5275262a…) because the Genealogy writer
+  kept editing the tree; we did not change site data. Server scripts left at `c38c799`
+  (Caddy access log); not checked out to 518761c.
+- 09:50-09:51 `update.sh image use`: backup (same sha256 5ec79766…), restart, health OK.
+  Containers started 09:50:57 CST; gunicorn listening 09:51:16 CST; health OK 09:51:20–09:51:21.
+  Both grampsweb and celery on `26.11.2-518761c-a6c5a75` (config digest sha256:e2adf4bc…,
+  labels backend 518761ca, frontend a6c5a751). `PREV_GRAMPSWEB_IMAGE=26.11.2-518761c-8c52284`.
+  Guest settings unchanged (`GRAMPSWEB_GUEST_HOME_PERSON=I0016`,
+  `GRAMPSWEB_LIVING_FIRST_NAME_ONLY=True`). No celery errors. Site 200, API 401.
+- Shortly after 09:51 ports put back exactly (`PutInstancePublicPorts`: 80/tcp, 443/tcp,
+  443/udp open to all; 22 `lightsail-connect` only), checked with `GetInstancePortStates`.
+  Bucket key deleted (0 remaining). SSH ControlMaster closed; temporary key, certificate,
+  known_hosts, and the connector result files shredded on the box. After `latest.tgz` was
+  replaced, the bucket was 2,850,547,612 bytes (2.655 GiB).
+- 09:52–10:17 live checks, Playwright as guest and trevor on desktop (1400×900) and phone
+  (412×915). I0004 shows "Philadelphia, Philadelphia County, Pennsylvania, United States"
+  (and death "New Jersey, United States") for owner and guest, desktop and phone. I0226
+  shows "New Brunswick, Canada" and "Springfield, Hampden County, Massachusetts, United
+  States". Events table Place column shows full names (Woodbury, Litchfield County,
+  Connecticut; Champlain, Québec, Canada; Port-Royal, Acadie, Nova Scotia, Canada; Salem,
+  Essex County, Massachusetts, United States). Guest event page E3647 Date/Place is
+  "Oregon Township, Washington County, Iowa, United States". People table default columns
+  are Gramps ID, surname, given name, birth/death dates, and last changed (birth/death
+  place columns exist in the code but are not shown by default). Map dots still merge:
+  owner regular map one 112-event "Port-Royal · Acadie" dot; ancestor view one 109-event
+  combined Port-Royal / Acadie dot (counts rose from 105/102 since the morning 8c52284
+  check because the Genealogy writer added events). Owner ancestor tree for I0004 and
+  guest tree are OK; compact tree cards stay short. Site 200. Screenshots under
+  `/workspace/release-xfer/placedisplay/live-verify/`.

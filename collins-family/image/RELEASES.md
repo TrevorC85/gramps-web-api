@@ -1,5 +1,28 @@
 # Releases of our image
 
+## 26.11.2-518761c-a6c5a75 (places: city, state/province, and country)
+
+| | |
+|---|---|
+| Tag | `grampsweb-collins:26.11.2-518761c-a6c5a75` |
+| Image ID (config digest, what `switch-image.sh use` needs) | `sha256:e2adf4bc69af71ffbb99b316e84f76d591b95e6138c30b2ceedf6aaf4203f5cc` |
+| Size | 1,304,518,907 bytes unpacked |
+| Tarball | `grampsweb-collins-26.11.2-518761c-a6c5a75.tgz`, 527,481,384 bytes (`docker save | gzip -1`) |
+| Tarball sha256 | `429ae5baf1a5a3391d2458ff47279f685967e586f4384a8ce3d5c41cab6104b2` |
+| API fork commit | `518761ca1e4696bad62831558c22b90e46cb5973` (image backend unchanged) |
+| Frontend commit | `a6c5a75140aa8cf045c7d023267ced91f3f5dc6d` (local `collins-family` in TrevorC85/gramps-web; not yet on GitHub) |
+| Gramps addons | `5c0f1a7b4bf9aa91d71cd19be21e07496924822c` |
+| Config | unchanged (`GRAMPSWEB_GUEST_HOME_PERSON: "I0016"`, `GRAMPSWEB_LIVING_FIRST_NAME_ONLY: "True"`) |
+| Deployed | 2026-11-28 09:51 CST to collinsfamilytree.net, server scripts left at API fork commit `c38c799b837e6deb9289af0dc65bddfe6043790e` (Caddy access log) |
+| Bucket object | `s3://<BackupBucketName>/images/grampsweb-collins-26.11.2-518761c-a6c5a75.tgz` |
+| Rollback image | `grampsweb-collins:26.11.2-518761c-8c52284` |
+
+What it does (frontend only): prefers the API's full `profile.place` string (city, state or
+province, and country, with counties when the tree has them) over the short `place_name` on
+person profile birth/death lines, event pages, the people and events tables, and family
+marriage lines. Compact tree person cards and map labels stay on the short name. No site
+data is changed.
+
 ## 26.11.2-518761c-8c52284 (map: merge dots that share coordinates)
 
 | | |
