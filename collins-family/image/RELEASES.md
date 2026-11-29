@@ -1,5 +1,32 @@
 # Releases of our image
 
+## 26.11.2-518761c-179936c (tree lines: adopted, step and foster lines in more charts)
+
+| | |
+|---|---|
+| Tag | `grampsweb-collins:26.11.2-518761c-179936c` |
+| Image ID (config digest, what `switch-image.sh use` needs) | `sha256:615bd33695eccabc8d8df042a413ba1b2cb4197a2c21e2a124f513b6906fd44f` |
+| Size | 1,304,566,608 bytes unpacked |
+| Tarball | `grampsweb-collins-26.11.2-518761c-179936c.tgz`, 527,447,303 bytes (`docker save \| gzip -1`) |
+| Tarball sha256 | `301b445fc4ceb1dc0149f9fc50fb762a47f73dc3cb8f3c50fe56e2bda78f3f49` |
+| API fork commit | `518761ca1e4696bad62831558c22b90e46cb5973` (image backend unchanged) |
+| Frontend commit | `179936c0b29a6a508103d3456f86649e7906cb40` (TrevorC85/gramps-web, branch collins-family) |
+| Gramps addons | `5c0f1a7b4bf9aa91d71cd19be21e07496924822c` |
+| Config | unchanged (`GRAMPSWEB_GUEST_HOME_PERSON: "I0016"`, `GRAMPSWEB_LIVING_FIRST_NAME_ONLY: "True"`) |
+| Deployed | 2026-11-29 08:58 CST to collinsfamilytree.net, server scripts left at API fork commit `c38c799b837e6deb9289af0dc65bddfe6043790e` (Caddy access log) |
+| Bucket object | `s3://<BackupBucketName>/images/grampsweb-collins-26.11.2-518761c-179936c.tgz` |
+| Rollback image | `grampsweb-collins:26.11.2-518761c-a6c5a75` |
+
+What it does (frontend only): the styled parent-child lines of the ancestor tree (colour by
+relationship: birth, adopted, step, foster, unknown/hidden; width by confidence, dashed when
+there is no confidence; legend; "+N families" badge) now also appear in the descendant tree,
+the hourglass graph and the relationship graph. Each of those charts has its own "link style"
+setting (on by default; off gives the old plain lines). The descendant side shows every child
+family of a person (birth and adoptive) with one line per child; crowded families compress
+their line lanes so they stay on the cards. Confidence comes from the existing
+`/api/childref-confidence` endpoint. Guests still see first-name stubs for living people and
+"Hidden" relations. No site data is changed.
+
 ## 26.11.2-518761c-a6c5a75 (places: city, state/province, and country)
 
 | | |
@@ -10,7 +37,7 @@
 | Tarball | `grampsweb-collins-26.11.2-518761c-a6c5a75.tgz`, 527,481,384 bytes (`docker save | gzip -1`) |
 | Tarball sha256 | `429ae5baf1a5a3391d2458ff47279f685967e586f4384a8ce3d5c41cab6104b2` |
 | API fork commit | `518761ca1e4696bad62831558c22b90e46cb5973` (image backend unchanged) |
-| Frontend commit | `a6c5a75140aa8cf045c7d023267ced91f3f5dc6d` (local `collins-family` in TrevorC85/gramps-web; not yet on GitHub) |
+| Frontend commit | `a6c5a75140aa8cf045c7d023267ced91f3f5dc6d` (TrevorC85/gramps-web, branch collins-family) |
 | Gramps addons | `5c0f1a7b4bf9aa91d71cd19be21e07496924822c` |
 | Config | unchanged (`GRAMPSWEB_GUEST_HOME_PERSON: "I0016"`, `GRAMPSWEB_LIVING_FIRST_NAME_ONLY: "True"`) |
 | Deployed | 2026-11-28 09:51 CST to collinsfamilytree.net, server scripts left at API fork commit `c38c799b837e6deb9289af0dc65bddfe6043790e` (Caddy access log) |
